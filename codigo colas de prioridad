@@ -1,0 +1,37 @@
+import heapq
+
+class ColaPrioridad:
+    def __init__(self):
+        self._heap = []
+        self._contador = 0  # Desempate FIFO para igual prioridad
+
+    def push(self, prioridad, tarea):
+        heapq.heappush(self._heap, (prioridad, self._contador, tarea))
+        self._contador += 1
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("La cola de prioridad está vacía")
+        prioridad, _, tarea = heapq.heappop(self._heap)
+        return prioridad, tarea
+
+    def peek(self):
+        if self.is_empty():
+            return None
+        prioridad, _, tarea = self._heap[0]
+        return prioridad, tarea
+
+    def is_empty(self):
+        return len(self._heap) == 0
+
+
+# Ejemplo de uso
+cola = ColaPrioridad()
+cola.push(3, "Revisar correos")
+cola.push(1, "Atender incidente crítico")
+cola.push(2, "Preparar reporte")
+cola.push(1, "Actualizar base de datos")
+
+while not cola.is_empty():
+    prioridad, tarea = cola.pop()
+    print(f"[Prioridad {prioridad}] {tarea}")
